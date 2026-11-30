@@ -5,7 +5,7 @@
 ## Current state
 
 - **Current phase:** Pilot slice built (Phases 0–3 + topic_performance). See `docs/13`.
-- **Last completed task:** Early Access pass and payments (2026-11-23, PR open)
+- **Last completed task:** Starter JAMB question bank, 1,161 original questions across 11 subjects (2026-11-30, PR open)
 - **Next task:** Before Jan 11: create the hosted Supabase project + Vercel deploy, apply migrations, register the pilot centre. Then Phase 4 readiness + teacher views (Jan 31).
 - **Blocked on / waiting for founder:** see "Open questions" below
 
@@ -29,6 +29,12 @@ Format:
 - Decisions/assumptions: anything the founder should know
 - Next: the very next task
 ```
+
+### 2026-11-30 — Starter question bank (all 11 JAMB subjects)
+- Did: `content/question-bank/jamb/*.csv` (11 files, 1,161 original questions, ≥100 per subject, English 153), `content/question-bank/README.md` (counts, import steps, review rules), `tests/unit/question-bank-content.test.ts` (every file passes the import validator, all `original`, all explained, answer key balanced A–D).
+- Verified: `npm test` (90 unit), lint, typecheck.
+- Decisions/assumptions: D32. AI-drafted, so a subject teacher must review each before approval (docs/18). Literature set-text questions and English comprehension passages not included.
+- Next: import into the pilot centre after Matthew says so; teachers review and approve.
 
 ### 2026-11-23 — Early Access pass and payments
 - Did: migration `20261123000100_early_access_pass.sql` (`payments`, `student_passes`, RLS, `activate_online_pass()` service-role only). Free-trial rule in `lib/entitlements/pass.ts` enforced in `startAttempt` (402 `pass_required` / `trial_single_subject_only`). Paystack hosted checkout (`lib/billing/*`, `/app/pass`, `/app/pass/return`, webhook `/api/v1/billing/paystack/webhook`). Student self sign-up `/register/student`: no code → online centre (`ONLINE_CENTRE_CODE`); centre code → join request the centre accepts on its Students page. Online is always ₦1,000. Platform admin area `/admin`: centres, students, passes, cash/free passes, money in, latest payments. Pass column on the Students page. Login tabs now "Centre student" / "Email".
